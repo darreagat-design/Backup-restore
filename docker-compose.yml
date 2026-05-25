@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18
+    container_name: backup-restore-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: practicas
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres18-cluster-data:/var/lib/postgresql/data
+
+volumes:
+  postgres18-cluster-data:
